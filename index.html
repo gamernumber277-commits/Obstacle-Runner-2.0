@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="main-screen" class="screen" role="main">
+        <section class="menu-shell">
+            <h1>Platform</h1>
+            <p id="menu-status" class="menu-status">Welcome</p>
+            <p id="menu-ad" class="menu-ad">Welcome to PLATFORM! Beat all 15 levels, defeat bosses, and set your speedrun record!</p>
+            <div class="menu-actions">
+                <button type="button" id="play-btn">New Game</button>
+                <button type="button" id="continue-btn">Continue Game</button>
+                <button type="button" id="save-btn">Save Game</button>
+                <button type="button" id="shop-nav-btn" class="special-btn">Skin Shop</button>
+                <button type="button" id="rewards-nav-btn" class="special-btn">Rewards</button>
+                <button type="button" id="settings-nav-btn">Settings</button>
+                <button type="button" id="timer-nav-btn">Timer</button>
+                <button type="button" id="exit-btn">Exit</button>
+            </div>
+            <div class="menu-actions">
+                <button type="button" id="victory-back-btn" class="hidden">Back</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="skin-shop-screen" class="screen hidden" role="main">
+        <section class="menu-shell">
+            <h2>Skin Shop</h2>
+            <p class="menu-status">Points: <span id="skin-shop-points">0</span></p>
+            <h3>Skins</h3>
+            <div id="shop-skins" class="shop-list"></div>
+            <div class="menu-actions">
+                <button type="button" id="skin-shop-back-btn">Back</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="power-shop-screen" class="screen hidden" role="main">
+        <section class="menu-shell">
+            <h2>Power-Up Shop</h2>
+            <p class="menu-status">Points: <span id="power-shop-points">0</span></p>
+            <h3>Power-Ups</h3>
+            <div id="shop-powerups" class="shop-list"></div>
+            <div class="menu-actions">
+                <button type="button" id="power-shop-back-btn">Back</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="rewards-screen" class="screen hidden" role="main">
+        <section class="menu-shell">
+            <h2>Rewards</h2>
+            <p class="menu-status">Points: <span id="rewards-points">0</span></p>
+            <h3>Collect Rewards</h3>
+            <div id="rewards-list" class="shop-list"></div>
+            <div class="menu-actions">
+                <button type="button" id="rewards-back-btn">Back</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="settings-screen" class="screen hidden" role="main">
+        <section class="menu-shell">
+            <h2>Settings / Controls</h2>
+            <p>Move: <strong>A / D</strong> or <strong>Left / Right Arrow</strong></p>
+            <p>Jump / Double Jump: <strong>W</strong>, <strong>Up Arrow</strong>, or <strong>Space</strong></p>
+            <p>Use Equipped Power-Up: <strong>Use Power button</strong> or <strong>E</strong></p>
+            <p>Open Power-Up Shop: <strong>Power-Up Shop button</strong> or <strong>Q</strong></p>
+            <p>Restart Run: <strong>R</strong></p>
+            <p>Open Main Menu: <strong>M</strong></p>
+            <div class="menu-actions">
+                <button type="button" id="settings-back-btn">Back</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="game-container" class="screen hidden" role="main">
+        <header class="topbar">
+            <div caddlass="game-menu-wrap">
+                <button type="button" id="menu-btn" aria-label="Open game menu" aria-expanded="false" aria-controls="game-menu-panel">☰</button>
+                <div id="game-menu-panel" class="game-menu-panel hidden" aria-hidden="true">
+                    <button type="button" id="game-menu-new-btn">New Game</button>
+                    <button type="button" id="game-menu-continue-btn">Continue Game</button>
+                    <button type="button" id="game-menu-save-btn">Save Game</button>
+                    <button type="button" id="game-menu-time-btn">Best Time</button>
+                    <button type="button" id="game-menu-back-btn">Back</button>
+                </div>
+            </div>
+            <button type="button" id="power-shop-btn" class="special-btn" aria-label="Open power-up shop">Power-Up Shop</button>
+            <button type="button" id="power-btn" class="special-btn" aria-label="Use selected power up">Use Power</button>
+            <div class="ui-overlay" aria-live="polite">
+                <div class="stats" id="stats-display">LEVEL: 1/15 | POINTS: 0 | HEARTS: ❤️❤️❤️ | POWER: NONE | TIMER: 00:00.00</div>
+            </div>
+        </header>
+
+        <section class="canvas-wrap">
+            <canvas id="gameCanvas" role="img" aria-label="Mario style platform game canvas"></canvas>
+        </section>
+    </main>
+    <script src='game.js'></script>
+</body>
+</html>
